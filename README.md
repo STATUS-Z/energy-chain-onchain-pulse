@@ -2,7 +2,7 @@
 
 **Live:** [dune.com/za_chain/energy-chain-on-chain-pulse](https://dune.com/za_chain/energy-chain-on-chain-pulse) · Dashboard ID `217228`
 
-Tokenized energy DEX volume + chain gas/activity feed a Health Index (Energy 0.40 · Activity 0.30 · Fee Ease 0.30). Whale flows sit beside the score, not in the weights. Updated daily.
+A daily Health Index for tokenized energy trading and chain activity. It asks one question: is the energy + chain pulse Weak, Soft, Strong, or Hot right now — and what is driving it?
 
 ## How to read
 
@@ -16,7 +16,11 @@ Tokenized energy DEX volume + chain gas/activity feed a Health Index (Energy 0.4
 
 **Bands:** Weak 0–24 · Soft 25–49 · Strong 50–74 · Hot 75–100
 
-**Formula**
+**Weights:** Energy 40% · Activity 30% · Fee ease 30%
+
+## Formula
+
+Each day is ranked inside the selected window, then blended:
 
 ```text
 energy_score   = PERCENT_RANK(daily energy DEX volume USD)
@@ -26,7 +30,13 @@ composite      = 0.40*energy + 0.30*activity + 0.30*fee_ease
 health_index   = ROUND(100 * PERCENT_RANK(composite))
 ```
 
-Whale flows (≥ $25k) are Scoreboard/Story only — not in composite weights.
+Whale flows (≥ $25k) show on the Scoreboard and Story panels. They sit beside the score — they are not in the weights.
+
+## Caveats
+
+- Energy / commodities come from `dex.trades` with a curated symbol registry.
+- Chain gas and activity come from `gas.fees`.
+- Distillates (gasoline, diesel, jet) and residuals (bunker, asphalt) still lack reliable on-chain coverage. See [`docs/sources-found-missing.md`](docs/sources-found-missing.md).
 
 ## Repo map
 
@@ -36,7 +46,7 @@ Whale flows (≥ $25k) are Scoreboard/Story only — not in composite weights.
 | [`docs/`](docs/) | Architecture, sources, health-index, widget map |
 | [`LICENSE`](LICENSE) | MIT |
 
-## Queries (live)
+## Queries
 
 | Query ID | Zone |
 |----------|------|
@@ -48,11 +58,4 @@ Whale flows (≥ $25k) are Scoreboard/Story only — not in composite weights.
 | [8157011](https://dune.com/queries/8157011) | Whale flows |
 | [8157012](https://dune.com/queries/8157012) | Vault pivot |
 
-Params: `date_range` (7d/30d/90d/All), `blockchain` (ethereum/optimism/arbitrum/all).
-
-## Data spine
-
-- Energy / commodities: `dex.trades` curated symbol registry
-- Chain gas / tx: `gas.fees`
-- Whale flows: same DEX universe, `amount_usd >= 25000`
-- Distillates / residuals: no reliable on-chain coverage yet (documented in [`docs/sources-found-missing.md`](docs/sources-found-missing.md))
+Params: `date_range` (7d / 30d / 90d / All), `blockchain` (ethereum / optimism / arbitrum / all).
