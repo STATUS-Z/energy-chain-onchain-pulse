@@ -2,13 +2,7 @@
 
 **Live:** [dune.com/za_chain/energy-chain-on-chain-pulse](https://dune.com/za_chain/energy-chain-on-chain-pulse) · Dashboard ID `217228`
 
-Tokenized energy DEX volume, chain gas / activity, and large-wallet flows on one Health Index. Updated daily.
-
-> Collapse the Dune sidebar. Dark mode recommended.
-
-## What this answers in 5 seconds
-
-> Is the energy + chain pulse Weak, Soft, Strong, or Hot — and which chain / token is driving it?
+Tokenized energy DEX volume + chain gas/activity feed a Health Index (Energy 0.40 · Activity 0.30 · Fee Ease 0.30). Whale flows sit beside the score, not in the weights. Updated daily.
 
 ## How to read
 
@@ -32,7 +26,7 @@ composite      = 0.40*energy + 0.30*activity + 0.30*fee_ease
 health_index   = ROUND(100 * PERCENT_RANK(composite))
 ```
 
-Colors live in the Dune chart UI only. SQL stays number-only. See [`docs/color-palette.md`](docs/color-palette.md).
+Whale flows (≥ $25k) are Scoreboard/Story only — not in composite weights.
 
 ## Repo map
 
@@ -62,4 +56,3 @@ Params: `date_range` (7d/30d/90d/All), `blockchain` (ethereum/optimism/arbitrum/
 - Chain gas / tx: `gas.fees`
 - Whale flows: same DEX universe, `amount_usd >= 25000`
 - Distillates / residuals: no reliable on-chain coverage yet (documented in [`docs/sources-found-missing.md`](docs/sources-found-missing.md))
-
