@@ -59,3 +59,7 @@ Whale flows (≥ $25k) show on the Scoreboard and Story panels. They sit beside 
 | [8157012](https://dune.com/queries/8157012) | Vault pivot |
 
 Params: `date_range` (7d / 30d / 90d / All), `blockchain` (ethereum / optimism / arbitrum / all).
+
+## Live platform status
+
+The dashboard on Dune still runs. After the projects shipped, this account lost write access on Dune (plan / terms change), so later methodology cleanups in this repo could not be pushed back into the live queries or text widgets. Treat [`sql/`](sql/) and this README as the source of truth when they disagree with the live editor copy.
